@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3 - Joey Inceso | Task Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            left: -200px;
+        }
+
+        body::after {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, 50px); }
+            50% { transform: translate(50px, 100px); }
+            75% { transform: translate(-50px, 50px); }
+        }
+
+        .card {
+            width: 380px;
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 10;
+            animation: cardEntrance 0.8s ease;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #00d4ff, #b733ff, #00d4ff);
+            border-radius: 30px;
+            z-index: -1;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+        }
+
+        .card img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .card:hover img {
+            transform: scale(1.15) rotate(5deg);
+            border-color: #00d4ff;
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.6);
+        }
+
+        .card h2 {
+            margin-top: 25px;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.4s ease;
+        }
+
+        .card:hover h2::after {
+            width: 100px;
+        }
+
+        .card p {
+            margin-top: 25px;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1rem;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .card:hover p {
+            opacity: 1;
+            max-height: 250px;
+            margin-top: 25px;
+        }
+
+        .card::after {
+            content: "Hover to see more";
+            display: block;
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9rem;
+            font-style: italic;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::after {
+            opacity: 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding: 12px 30px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #0099cc 0%, #00d4ff 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                width: 280px;
+                padding: 25px;
+            }
+
+            .card img {
+                width: 130px;
+                height: 130px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .card p {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 300px;
+                padding: 20px;
+            }
+
+            .card img {
+                width: 110px;
+                height: 110px;
+                border: 3px solid #667eea;
+            }
+
+            .card h2 {
+                font-size: 20px;
+                margin-top: 15px;
+            }
+
+            .card p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .card::before {
+                font-size: 12px;
+                margin-top: 12px;
+            }
+        }
+
+        /* Touch devices - show text always on small screens */
+        @media (max-width: 480px) {
+            .card p {
+                opacity: 1;
+                max-height: 200px;
+                margin-top: 15px;
+            }
+
+            .card::before {
+                display: none;
+            }
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            text-decoration: none;
+            color: white;
+            background: #00d4ff;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #0099cc;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="../../pic/joey.jpg" alt="Joey Inceso">
+        <h2>Joey Inceso</h2>
+        <p>I'm a Diploma Information Technology student who enjoys turning complex ideas into simple, elegant, and responsive web designs. Passionate about creating modern and responsive web applications that bring ideas to life.</p>
+        <a href="../../index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+    </div>
+</body>
+</html>

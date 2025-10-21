@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity 5 - Jowie Mariano Inceso | Dark Mode Toggle</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+    color: #2c3e50;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    top: -150px;
+    left: -150px;
+    animation: float 20s infinite ease-in-out;
+  }
+
+  body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    animation: float 15s infinite ease-in-out;
+    animation-delay: -7s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(50px, 50px); }
+    50% { transform: translate(100px, -50px); }
+    75% { transform: translate(-50px, 100px); }
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+    animation: fadeInDown 0.8s ease;
+    position: relative;
+    z-index: 10;
+    line-height: 1.2;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    animation: fadeIn 1s ease;
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .image-container {
+    margin: 30px 0;
+    animation: zoomIn 0.8s ease;
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes zoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .image-container img {
+    max-width: 350px;
+    height: 350px;
+    border: 6px solid #2c3e50;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    transition: all 0.5s ease;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .image-container img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #f0f0f0;
+  }
+
+  .dark-mode h1 {
+    text-shadow: 3px 3px 10px rgba(0,212,255,0.5);
+  }
+
+  .dark-mode .image-container img {
+    border-color: #00d4ff;
+    box-shadow: 0 15px 50px rgba(0,212,255,0.4);
+  }
+
+  .dark-mode .image-container img:hover {
+    box-shadow: 0 20px 60px rgba(0,212,255,0.6);
+  }
+
+  button {
+    margin: 20px 10px;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  button:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  .dark-mode button {
+    background: linear-gradient(135deg, #00d4ff 0%, #b733ff 100%);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+  }
+
+  .dark-mode button:hover {
+    background: linear-gradient(135deg, #b733ff 0%, #00d4ff 100%);
+    box-shadow: 0 12px 35px rgba(0, 212, 255, 0.6);
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px 35px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+    position: relative;
+    z-index: 10;
+  }
+
+  .back-btn:hover {
+    background: linear-gradient(135deg, #0066ff 0%, #00d4ff 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.5);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+      padding: 0 15px;
+    }
+    p {
+      font-size: 1.1rem;
+      padding: 0 15px;
+    }
+    .image-container img {
+      max-width: 280px;
+      height: 280px;
+    }
+    button, .back-btn {
+      font-size: 1rem;
+      padding: 12px 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.6rem;
+      padding: 0 10px;
+    }
+    p {
+      font-size: 0.95rem;
+      padding: 0 10px;
+    }
+    .image-container img {
+      max-width: 220px;
+      height: 220px;
+      border: 4px solid #2c3e50;
+    }
+    button, .back-btn {
+      font-size: 0.9rem;
+      padding: 10px 24px;
+      margin: 10px 5px;
+    }
+  }
+</style>
+</head>
+
+<body>
+<h1><i class="fas fa-moon"></i> Jowie Mariano Inceso</h1>
+<p>Interactive Light & Dark Mode Experience</p>
+<div class="image-container">
+  <img src="../../pic/joey.jpg" alt="Jowie Mariano Inceso">
+</div>
+
+<button onclick="toggleDarkMode()">
+  <i class="fas fa-adjust"></i> Toggle Dark Mode
+</button>
+<br>
+<a href="../../index.html" class="back-btn">
+  <i class="fas fa-arrow-left"></i> Back to Portfolio
+</a>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    const icon = document.querySelector('h1 i');
+    if (document.body.classList.contains('dark-mode')) {
+      icon.className = 'fas fa-sun';
+    } else {
+      icon.className = 'fas fa-moon';
+    }
+  }
+</script>
+</body>
+</html>

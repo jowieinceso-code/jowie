@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joey Inceso | Diploma Information Technology Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">JI</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home-section">
+        <div class="hero-container">
+            <div class="glass-card hero-card">
+                <h1 class="hero-title fade-in">Hello, I'm <span class="gradient-text">Joey Inceso</span></h1>
+                <p class="hero-subtitle fade-in-delay-1">Diploma Information Technology Student & Web Creator</p>
+                <p class="hero-tagline fade-in-delay-2">
+                    "Designing with logic, building with passion — turning ideas into digital reality."
+                </p>
+                <div class="hero-buttons fade-in-delay-3">
+                    <a href="#projects" class="btn btn-primary glow-effect">
+                        <i class="fas fa-briefcase"></i> View My Work
+                    </a>
+                    <a href="#contact" class="btn btn-secondary glow-effect">
+                        <i class="fas fa-paper-plane"></i> Let's Connect
+                    </a>
+                    <a href="#" id="downloadCVBtn" class="btn btn-secondary glow-effect">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About <span class="gradient-text">Me</span></h2>
+            <div class="about-content">
+                <div class="glass-card about-card" data-aos="fade-right">
+                    <div class="about-image">
+                        <img src="pic/joey.jpg" alt="Joey Inceso" class="profile-img" style="width:150px;height:150px;border-radius:50%;box-shadow:0 0 30px #00ff88;object-fit:cover;border:3px solid #00ff88;">
+                    </div>
+                    <div class="about-info">
+                        <div class="info-item">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <span class="info-label">Name</span>
+                                <span class="info-value">Joey Inceso</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <span class="info-label">Age</span>
+                                <span class="info-value">22</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span class="info-label">Location</span>
+                                <span class="info-value">Upper Igpit, Digos City, Davao del Sur</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span class="info-label">Email</span>
+                                <span class="info-value">joey@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card bio-card" data-aos="fade-left">
+                    <h3 class="card-title">My Story</h3>
+                    <p class="bio-text">
+                        "I'm a passionate learner in Information and Communications Technology, dedicated to exploring modern web design and programming. I believe simplicity and innovation go hand in hand in creating impactful digital experiences."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technical <span class="gradient-text">Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 class="skill-name">HTML5</h3>
+                    <div class="skill-ring" data-percentage="92">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="92"></circle>
+                        </svg>
+                        <div class="skill-percentage">92%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="skill-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3 class="skill-name">CSS3</h3>
+                    <div class="skill-ring" data-percentage="88">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="88"></circle>
+                        </svg>
+                        <div class="skill-percentage">88%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <div class="skill-ring" data-percentage="80">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="80"></circle>
+                        </svg>
+                        <div class="skill-percentage">80%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="skill-icon">
+                        <i class="fab fa-php"></i>
+                    </div>
+                    <h3 class="skill-name">PHP</h3>
+                    <div class="skill-ring" data-percentage="75">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="75"></circle>
+                        </svg>
+                        <div class="skill-percentage">75%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="skill-name">MySQL</h3>
+                    <div class="skill-ring" data-percentage="77">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="77"></circle>
+                        </svg>
+                        <div class="skill-percentage">77%</div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="skill-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="skill-name">UI/UX Design</h3>
+                    <div class="skill-ring" data-percentage="85">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="skill-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="skill-ring-progress" data-skill="85"></circle>
+                        </svg>
+                        <div class="skill-percentage">85%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section education-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Education <span class="gradient-text">Journey</span></h2>
+            <div class="education-content">
+                <div class="glass-card education-card" data-aos="flip-left">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="education-school">Davao del Sur State College</h3>
+                    <p class="education-strand"><i class="fas fa-laptop-code"></i> Diploma in Information Technology</p>
+                    <p class="education-date"><i class="far fa-calendar"></i> 2025 - Present</p>
+                    <p class="education-description">
+                        "Currently pursuing advanced studies in Information Technology, focusing on software development, database management, and modern web technologies. Expanding technical expertise and practical skills in IT infrastructure and systems."
+                    </p>
+                    <div class="education-glow"></div>
+                </div>
+
+                <div class="glass-card education-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="education-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3 class="education-school">Matti National High School</h3>
+                    <p class="education-strand"><i class="fas fa-laptop-code"></i> ICT (Information and Communications Technology)</p>
+                    <p class="education-date"><i class="far fa-calendar"></i> Senior High School</p>
+                    <p class="education-description">
+                        "Developed foundational skills in computer systems, web design, and basic programming. Learned the value of creativity and technical accuracy in building websites."
+                    </p>
+                    <div class="education-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section experience-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Professional <span class="gradient-text">Experience</span></h2>
+            <div class="experience-timeline">
+                <div class="timeline-item glass-card" data-aos="fade-up">
+                    <div class="timeline-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="experience-title">Freelance DIT Student Projects</h3>
+                        <p class="experience-period"><i class="far fa-calendar"></i> 2023 – Present</p>
+                        <ul class="experience-list">
+                            <li><i class="fas fa-check-circle"></i> Created mock web projects and responsive layouts.</li>
+                            <li><i class="fas fa-check-circle"></i> Focused on combining simplicity with functionality.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured <span class="gradient-text">Projects</span></h2>
+            <div class="projects-grid">
+                <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <img src="pic/act1.png" alt="">
+                        <div class="project-overlay">
+                            <i class="fas fa-code project-icon"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Activity 1</h3>
+                        <p class="project-description">Web development project showcasing fundamental HTML, CSS, and JavaScript skills.</p>
+                        <a href="projects/activity1/index.html" target="_blank" class="btn btn-project">
+                            <i class="fas fa-external-link-alt"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <img src="pic/act2.png" alt="">
+                        <div class="project-overlay">
+                            <i class="fas fa-laptop-code project-icon"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Activity 2</h3>
+                        <p class="project-description">Interactive web application demonstrating advanced CSS techniques and responsive design.</p>
+                        <a href="projects/activity2/index.html" target="_blank" class="btn btn-project">
+                            <i class="fas fa-external-link-alt"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="300">
+                    <div class="project-image">
+                        <img src="pic/activity3.png" alt="">
+                        <div class="project-overlay">
+                            <i class="fas fa-palette project-icon"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Activity 3</h3>
+                        <p class="project-description">Creative web design project with dynamic animations and engaging user interface.</p>
+                        <a href="projects/activity3/index.html" target="_blank" class="btn btn-project">
+                            <i class="fas fa-external-link-alt"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="400">
+                    <div class="project-image">
+                        <img src="pic/act4.png" alt="">
+                        <div class="project-overlay">
+                            <i class="fas fa-desktop project-icon"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Activity 4</h3>
+                        <p class="project-description">Modern web solution featuring innovative functionality and clean design principles.</p>
+                        <a href="projects/activity4/index.html" target="_blank" class="btn btn-project">
+                            <i class="fas fa-external-link-alt"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card" data-aos="flip-up" data-aos-delay="500">
+                    <div class="project-image">
+                        <img src="pic/act5.png" alt="">
+                        <div class="project-overlay">
+                            <i class="fas fa-tasks project-icon"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Activity 5</h3>
+                        <p class="project-description">Comprehensive web project combining multiple technologies and best practices.</p>
+                        <a href="projects/activity5/index.html" target="_blank" class="btn btn-project">
+                            <i class="fas fa-external-link-alt"></i> View Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In <span class="gradient-text">Touch</span></h2>
+            <div class="contact-content">
+                <div class="glass-card contact-card" data-aos="fade-right">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-message"></i> Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary glow-effect">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info" data-aos="fade-left">
+                    <div class="glass-card social-card">
+                        <h3 class="card-title">Connect With Me</h3>
+                        <div class="social-icons">
+                            <a href="mailto:joey@gmail.com" class="social-icon" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://www.facebook.com/" target="_blank" class="social-icon" title="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://github.com/" target="_blank" class="social-icon" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">"Let's build something amazing together."</p>
+            <p class="footer-copyright">&copy; 2025 Jowie Mariano Inceso. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notification for CV Download -->
+    <div id="cvNotification" style="position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); display: none; z-index: 10000; animation: slideIn 0.3s ease;">
+        <i class="fas fa-check-circle"></i> <span id="notificationText">Preparing your CV...</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Download CV Button Handler
+        const downloadCVBtn = document.getElementById('downloadCVBtn');
+        
+        function showNotification(message) {
+            const notification = document.getElementById('cvNotification');
+            const text = document.getElementById('notificationText');
+            text.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        downloadCVBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            // Show loading notification
+            showNotification('Preparing your CV... ⏳');
+            
+            // Use jsPDF library to create PDF
+            if (typeof window.jspdf === 'undefined') {
+                // Load jsPDF library
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                document.head.appendChild(script);
+                
+                script.onload = () => {
+                    generatePDF();
+                };
+            } else {
+                generatePDF();
+            }
+        });
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            let yPos = 20;
+            
+            // Add profile image
+            const img = new Image();
+            img.src = 'pic/profile.jpg';
+            img.crossOrigin = 'Anonymous';
+            
+            img.onload = function() {
+                // Draw rounded square background
+                doc.setFillColor(240, 240, 240);
+                doc.roundedRect(155, 15, 35, 35, 3, 3, 'F');
+                
+                // Add image
+                doc.addImage(img, 'JPEG', 157, 17, 31, 31, '', 'FAST');
+                
+                // Draw border
+                doc.setDrawColor(0, 212, 255);
+                doc.setLineWidth(1.5);
+                doc.roundedRect(155, 15, 35, 35, 3, 3, 'S');
+                
+                // Continue with rest of PDF
+                continuePDF();
+            };
+            
+            img.onerror = function() {
+                // If image fails to load, continue without it
+                continuePDF();
+            };
+            
+            function continuePDF() {
+                // Header
+                doc.setFontSize(28);
+                doc.setTextColor(0, 212, 255);
+                doc.text('JOWIE MARIANO INCESO', 20, yPos);
+                
+                yPos += 8;
+                doc.setLineWidth(0.5);
+                doc.setDrawColor(0, 212, 255);
+                doc.line(20, yPos, 140, yPos);
+                
+                yPos += 10;
+                
+                // Contact Info
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                doc.text('Age: 22 years old', 20, yPos);
+                yPos += 6;
+                doc.text('Email: joey@gmail.com', 20, yPos);
+                yPos += 6;
+                doc.text('Location: Upper Igpit, Digos City, Davao del Sur', 20, yPos);
+                
+                yPos += 12;
+                
+                // Objective
+                doc.setFontSize(14);
+                doc.setTextColor(102, 126, 234);
+                doc.text('OBJECTIVE', 20, yPos);
+                yPos += 2;
+                doc.setLineWidth(0.3);
+                doc.setDrawColor(102, 126, 234);
+                doc.line(20, yPos, 60, yPos);
+                yPos += 6;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                const objectiveText = 'Diploma in Information Technology student passionate about crafting creative and functional websites that bring ideas to life. Motivated to grow my career as a front-end developer while continuously learning modern web technologies.';
+                const objectiveLines = doc.splitTextToSize(objectiveText, 170);
+                doc.text(objectiveLines, 20, yPos);
+                yPos += objectiveLines.length * 5 + 8;
+                
+                // Education
+                doc.setFontSize(14);
+                doc.setTextColor(102, 126, 234);
+                doc.text('EDUCATION', 20, yPos);
+                yPos += 2;
+                doc.line(20, yPos, 60, yPos);
+                yPos += 6;
+                
+                // First Education Entry - College
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.setFont(undefined, 'bold');
+                doc.text('Davao del Sur State College', 20, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                doc.text('Diploma in Information Technology', 20, yPos);
+                yPos += 5;
+                doc.text('2025 - Present', 20, yPos);
+                yPos += 6;
+                const collegeText = 'Currently pursuing a diploma in Information Technology, expanding knowledge in advanced web development, database management, and software engineering principles.';
+                const collegeLines = doc.splitTextToSize(collegeText, 170);
+                doc.text(collegeLines, 20, yPos);
+                yPos += collegeLines.length * 5 + 10;
+                
+                // Second Education Entry - High School
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.setFont(undefined, 'bold');
+                doc.text('Matti National High School', 20, yPos);
+                yPos += 6;
+                doc.setFont(undefined, 'normal');
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                doc.text('ICT - Information and Communications Technology', 20, yPos);
+                yPos += 5;
+                doc.text('2023 - 2024', 20, yPos);
+                yPos += 6;
+                const eduText = 'Completed senior high education focused on technology and web development fundamentals. Gained practical skills in HTML, CSS, JavaScript, and design.';
+                const eduLines = doc.splitTextToSize(eduText, 170);
+                doc.text(eduLines, 20, yPos);
+                yPos += eduLines.length * 5 + 8;
+                
+                // Technical Skills
+                doc.setFontSize(14);
+                doc.setTextColor(102, 126, 234);
+                doc.text('TECHNICAL SKILLS', 20, yPos);
+                yPos += 2;
+                doc.line(20, yPos, 70, yPos);
+                yPos += 8;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                const skills = [
+                    ['HTML5 - 90%', 'MySQL - 78%'],
+                    ['CSS3 - 85%', 'Responsive Design - 85%'],
+                    ['JavaScript - 80%', 'Creativity - 88%'],
+                    ['PHP - 75%', '']
+                ];
+                
+                skills.forEach(skillPair => {
+                    doc.text('• ' + skillPair[0], 25, yPos);
+                    if (skillPair[1]) doc.text('• ' + skillPair[1], 110, yPos);
+                    yPos += 6;
+                });
+                
+                yPos += 6;
+                
+                // Experience
+                doc.setFontSize(14);
+                doc.setTextColor(102, 126, 234);
+                doc.text('EXPERIENCE', 20, yPos);
+                yPos += 2;
+                doc.line(20, yPos, 60, yPos);
+                yPos += 6;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.setFont(undefined, 'bold');
+                doc.text('Freelance DIT Student Projects', 20, yPos);
+                doc.setFont(undefined, 'normal');
+                doc.setFontSize(9);
+                doc.setTextColor(100, 100, 100);
+                doc.text('(2023 - Present)', 85, yPos);
+                yPos += 6;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(60, 60, 60);
+                doc.text('• Created mock web projects and responsive layouts', 25, yPos);
+                yPos += 5;
+                doc.text('• Focused on combining simplicity with functionality', 25, yPos);
+                
+                // Save PDF
+                doc.save('Jowie_Mariano_Inceso_CV.pdf');
+                showNotification('✅ CV Downloaded Successfully!');
+            }
+        }
+    </script>
+</body>
+</html>

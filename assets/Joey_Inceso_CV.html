@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joey Inceso - Curriculum Vitae</title>
+    <!-- HTML2PDF Library for automatic PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+
+        /* Print/Download Button */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .print-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(20, 184, 166, 0.6);
+        }
+
+        .auto-download-button {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auto-download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6);
+        }
+
+        .cv-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 50px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #14b8a6;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: #14b8a6;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #0f172a;
+            font-weight: 700;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #14b8a6;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Profile */
+        .profile-text {
+            text-align: justify;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skill-item {
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #14b8a6;
+            font-weight: 600;
+        }
+
+        .skill-level {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Education & Experience */
+        .timeline-item {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #14b8a6;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: #14b8a6;
+            border-radius: 50%;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .timeline-subtitle {
+            color: #14b8a6;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .timeline-description ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .timeline-description li {
+            margin-bottom: 5px;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 15px;
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .project-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .cv-container {
+                margin: 0;
+                padding: 30px 40px;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .print-button {
+                display: none !important;
+            }
+
+            .auto-download-button {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Print/Download Button -->
+    <button class="print-button" onclick="downloadPDF()">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8.5 6.5a.5.5 0 0 0-1 0v3.793L6.354 9.146a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 10.293V6.5z"/>
+            <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/>
+        </svg>
+        Save as PDF
+    </button>
+
+    <!-- Auto Download Button -->
+    <button class="auto-download-button" onclick="autoGeneratePDF()">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+        </svg>
+        Auto Download
+    </button>
+
+    <div class="cv-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="name">JOEY INCESO</h1>
+            <p class="title">ICT Student & Aspiring Web Developer</p>
+            <div class="contact-info">
+                <span>📍 Upper Igpit, Digos City, Davao del Sur</span>
+                <span>📧 joey@gmail.com</span>
+                <span>📱 +63 XXX XXX XXXX</span>
+            </div>
+        </div>
+
+        <!-- Profile Summary -->
+        <div class="section">
+            <h2 class="section-title">Profile</h2>
+            <p class="profile-text">
+                Passionate and dedicated ICT student with a strong foundation in web development and design. 
+                Committed to exploring modern web technologies and creating innovative digital solutions. 
+                Demonstrates strong problem-solving skills, creativity, and attention to detail. 
+                Eager to contribute to dynamic projects while continuously learning and growing in the field of 
+                Information and Communications Technology.
+            </p>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline-item">
+                <div class="timeline-title">Davao del Sur State College</div>
+                <div class="timeline-subtitle">Diploma in Information Technology</div>
+                <div class="timeline-date">2025 - Present</div>
+                <div class="timeline-description">
+                    Currently pursuing advanced studies in Information Technology, focusing on software development, 
+                    database management, and modern web technologies. Expanding technical expertise and practical 
+                    skills in IT infrastructure, systems administration, and advanced programming concepts.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">Matti National High School</div>
+                <div class="timeline-subtitle">Senior High School - ICT Strand</div>
+                <div class="timeline-date">Information and Communications Technology</div>
+                <div class="timeline-description">
+                    Developed foundational skills in computer systems, web design, and basic programming. 
+                    Learned the value of creativity and technical accuracy in building websites and digital solutions.
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    HTML5
+                    <div class="skill-level">92% Proficiency</div>
+                </div>
+                <div class="skill-item">
+                    CSS3
+                    <div class="skill-level">88% Proficiency</div>
+                </div>
+                <div class="skill-item">
+                    JavaScript
+                    <div class="skill-level">80% Proficiency</div>
+                </div>
+                <div class="skill-item">
+                    PHP
+                    <div class="skill-level">75% Proficiency</div>
+                </div>
+                <div class="skill-item">
+                    MySQL
+                    <div class="skill-level">77% Proficiency</div>
+                </div>
+                <div class="skill-item">
+                    UI/UX Design
+                    <div class="skill-level">85% Proficiency</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline-item">
+                <div class="timeline-title">Freelance ICT Student Projects</div>
+                <div class="timeline-subtitle">Self-Employed</div>
+                <div class="timeline-date">2023 - Present</div>
+                <div class="timeline-description">
+                    <ul>
+                        <li>Created mock web projects and responsive layouts focusing on modern design principles</li>
+                        <li>Developed multiple interactive web applications showcasing various technologies</li>
+                        <li>Focused on combining simplicity with functionality in all projects</li>
+                        <li>Implemented glassmorphism design trends and smooth animations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="project-item">
+                <div class="project-name">• Personal Portfolio Website</div>
+                <div class="project-description">
+                    Modern portfolio showcasing skills and projects using glassmorphism design, 
+                    smooth animations, and responsive layout. Built with HTML5, CSS3, and JavaScript.
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-name">• Interactive Calculator Application</div>
+                <div class="project-description">
+                    Fully functional calculator with keyboard support and glassmorphism design. 
+                    Features include basic arithmetic operations and responsive interface.
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-name">• Task Manager Application</div>
+                <div class="project-description">
+                    Task management system with local storage, filtering capabilities, and statistics dashboard. 
+                    Implements CRUD operations and modern UI design.
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-name">• Color Palette Generator</div>
+                <div class="project-description">
+                    Creative tool for generating random color palettes with lock functionality and 
+                    clipboard integration. Features smooth animations and intuitive design.
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-name">• Weather Dashboard</div>
+                <div class="project-description">
+                    Weather information display system with search functionality and detailed weather statistics. 
+                    Showcases API integration concepts and responsive design.
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Qualities -->
+        <div class="section">
+            <h2 class="section-title">Personal Qualities</h2>
+            <div class="timeline-description">
+                <ul>
+                    <li><strong>Creative Problem Solver:</strong> Approaches challenges with innovative thinking</li>
+                    <li><strong>Detail-Oriented:</strong> Maintains high standards in code quality and design</li>
+                    <li><strong>Fast Learner:</strong> Quickly adapts to new technologies and methodologies</li>
+                    <li><strong>Team Player:</strong> Collaborates effectively with others on projects</li>
+                    <li><strong>Self-Motivated:</strong> Continuously seeks opportunities for growth and improvement</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Career Objective -->
+        <div class="section">
+            <h2 class="section-title">Career Objective</h2>
+            <p class="profile-text">
+                "Designing with logic, building with passion — turning ideas into digital reality."
+                <br><br>
+                Seeking opportunities to contribute to innovative web development projects while expanding 
+                technical expertise. Committed to creating impactful digital experiences that combine 
+                simplicity with functionality.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>References available upon request</p>
+            <p style="margin-top: 10px;">Generated on October 20, 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // Method 1: Browser Print Dialog (Manual Save)
+        function downloadPDF() {
+            // Set document title for the PDF filename
+            document.title = 'Joey_Inceso_CV';
+            
+            // Trigger print dialog
+            window.print();
+            
+            // Show success feedback
+            showTooltip('.print-button', 'Ready to Save!');
+        }
+
+        // Method 2: Automatic PDF Generation and Download
+        function autoGeneratePDF() {
+            const button = document.querySelector('.auto-download-button');
+            const originalHTML = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="animation: spin 1s linear infinite;"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM7 4a1 1 0 1 1 2 0v4a1 1 0 0 1-2 0V4zm0 8a1 1 0 1 1 2 0 1 1 0 0 1-2 0z"/></svg> Generating...';
+            button.disabled = true;
+
+            // Get the CV container
+            const element = document.querySelector('.cv-container');
+            
+            // PDF options
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: 'Joey_Inceso_CV.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                }
+            };
+
+            // Generate and download PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Show success
+                button.innerHTML = '<svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> Downloaded!';
+                button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                button.disabled = false;
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+                }, 3000);
+            }).catch(err => {
+                // Show error
+                console.error('PDF generation error:', err);
+                button.innerHTML = '<svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/></svg> Try Again';
+                button.disabled = false;
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                }, 3000);
+            });
+        }
+
+        function showTooltip(selector, message) {
+            const button = document.querySelector(selector);
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = `<svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> ${message}`;
+            button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = 'linear-gradient(135deg, #14b8a6, #0d9488)';
+            }, 3000);
+        }
+
+        // Show instructions on first load
+        window.addEventListener('load', function() {
+            const hasSeenInstructions = sessionStorage.getItem('cvInstructionsSeen');
+            
+            if (!hasSeenInstructions) {
+                setTimeout(() => {
+                    alert('🎉 Welcome to Joey Inceso\'s CV!\n\n📥 TWO DOWNLOAD OPTIONS:\n\n1. "Save as PDF" (Green) - Opens browser print dialog\n2. "Auto Download" (Orange) - Automatically generates and downloads PDF\n\n💡 Tip: "Auto Download" is easier - just one click!');
+                    sessionStorage.setItem('cvInstructionsSeen', 'true');
+                }, 1000);
+            }
+        });
+
+        // Keyboard shortcut: Ctrl+P or Cmd+P
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                downloadPDF();
+            }
+            // Ctrl+D or Cmd+D for auto download
+            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                e.preventDefault();
+                autoGeneratePDF();
+            }
+        });
+
+        // Add spin animation for loading
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
